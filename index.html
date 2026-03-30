@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Maosh Kalkulyatori</title>
+    <style>
+        :root {
+            --primary: #4facfe;
+            --secondary: #00f2fe;
+            --text-dark: #2d3436;
+            --bg-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+        }
+
+        .calculator-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #636e72;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-gradient);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+            transition: opacity 0.3s, transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result-area {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f2f6;
+            border-radius: 12px;
+            text-align: center;
+            display: none; /* Dastlab yashirin */
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2ecc71;
+        }
+
+        .deduction {
+            font-size: 13px;
+            color: #e74c3c;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>Maoshni Hisoblash</h2>
+    
+    <div class="input-group">
+        <label>Asosiy oylik (so'm)</label>
+        <input type="number" id="salary" placeholder="Masalan: 5 000 000" oninput="liveCalc()">
+    </div>
+
+    <div class="input-group">
+        <label>Ish kunlari (oylik norma)</label>
+        <input type="number" id="totalDays" value="22" oninput="liveCalc()">
+    </div>
+
+    <div class="input-group">
+        <label>Kelmagan kunlar soni</label>
+        <input type="number" id="missedDays" placeholder="0" oninput="liveCalc()">
+    </div>
+
+    <button onclick="calculate()">Hisoblash</button>
+
+    <div id="resultBox" class="result-area">
+        <div class="result-label">To'lanadigan sof maosh:</div>
+        <div id="finalAmount" class="result-value">0</div>
+        <div id="lostAmount" class="deduction"></div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const salary = parseFloat(document.getElementById('salary').value);
+        const totalDays = parseInt(document.getElementById('totalDays').value);
+        const missedDays = parseInt(document.getElementById('missedDays').value) || 0;
+        const resultBox = document.getElementById('resultBox');
+
+        if (!salary || !totalDays) {
+            alert("Iltimos, oylik va ish kunlarini kiriting!");
+            return;
+        }
+
+        const oneDayPay = salary / totalDays;
+        const deduction = oneDayPay * missedDays;
+        const finalSalary = salary - deduction;
+
+        // Natijani chiqarish
+        resultBox.style.display = 'block';
+        document.getElementById('finalAmount').innerText = Math.round(finalSalary).toLocaleString() + " so'm";
+        
+        if (deduction > 0) {
+            document.getElementById('lostAmount').innerText = "-" + Math.round(deduction).toLocaleString() + " so'm (kelmagan kunlar uchun)";
+        } else {
+            document.getElementById('lostAmount').innerText = "Vaqtida kelingan";
+        }
+    }
+
+    // Tugmani bosmasdan ham hisoblab turishi uchun (ixtiyoriy)
+    function liveCalc() {
+        // Agar xohlasangiz avtomatik hisoblash funksiyasini shu yerga qo'shish mumkin
+    }
+</script>
+
+</body>
+</html>
